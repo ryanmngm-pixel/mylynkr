@@ -14,8 +14,9 @@ import {
   NewsArticlePage,
 } from "./components/Newsroom.jsx";
 
+import Chat from "./components/Chat.jsx";
+
 import "./index.css";
-import "./components/Newsroom.css";
 
 const path =
   window.location.pathname.replace(/\/+$/, "") || "/";
@@ -57,5 +58,6 @@ ReactDOM.createRoot(
 ).render(
   <React.StrictMode>
     <Root />
+    {!path.startsWith("/admin") && <Chat />}
   </React.StrictMode>
 );

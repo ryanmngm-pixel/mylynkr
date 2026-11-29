@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import Site, { PageHead } from "../components/Site.jsx";
 import "./LegalPages.css";
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
@@ -84,81 +85,25 @@ export default function EmailPreferences() {
     }
   }
 
-  const inputStyle = {
-    width: "100%",
-    padding: "17px 18px",
-    borderRadius: 12,
-    border: "1px solid #353b43",
-    background: "#171b20",
-    color: "#fff",
-    fontSize: 16,
-    outline: "none",
-  };
-
-  const buttonStyle = {
-    padding: "16px 22px",
-    borderRadius: 12,
-    border: "1px solid #e9edf0",
-    background: "#e9edf0",
-    color: "#101215",
-    fontWeight: 700,
-    fontSize: 14,
-    cursor: loading ? "wait" : "pointer",
-    opacity: loading ? 0.65 : 1,
-  };
-
   return (
-    <main className="legal-page">
-      <div className="legal-container">
-        <header className="legal-header">
-          <a href="/" className="legal-brand">
-            <img src="/images/mylynkr-logo.png" alt="" />
-            <span>MyLynkr</span>
-          </a>
+    <Site>
+      <PageHead
+        title="Your inbox. Your choice."
+        text="Manage the updates you receive from MyLynkr. You're always in control."
+      />
 
-          <a href="/" className="legal-back">
-            ← Back to home
-          </a>
-        </header>
-
-        <div className="legal-heading">
-          <span className="legal-eyebrow">
-            ACCOUNT / EMAIL PREFERENCES
-          </span>
-
-          <h1>
-            Your inbox<span>.</span>
-            <br />
-            Your choice<span>.</span>
-          </h1>
-
-          <p>
-            Manage the updates you receive from MyLynkr.
-            You're always in control.
-          </p>
-        </div>
-
-        <div
-          className="legal-info-panel"
-          style={{ marginTop: 65, maxWidth: 620 }}
-        >
+      <div className="legal-paper">
+        <div className="legal-panel">
           {step === "email" && (
             <>
-              <span>STEP 01 / VERIFY YOUR EMAIL</span>
-              <h3>Let's find your subscription.</h3>
+              <h2>Let's find your subscription.</h2>
               <p>
                 Enter the email address you used to join
                 the MyLynkr waitlist.
               </p>
 
               <form
-                onSubmit={requestCode}
-                style={{
-                  display: "grid",
-                  gap: 14,
-                  marginTop: 28,
-                }}
-              >
+                onSubmit={requestCode} className="legal-form">
                 <label htmlFor="preferences-email">
                   Email address
                 </label>
@@ -172,13 +117,11 @@ export default function EmailPreferences() {
                   autoComplete="email"
                   required
                   maxLength={254}
-                  style={inputStyle}
                 />
 
                 <button
                   type="submit"
                   disabled={loading}
-                  style={buttonStyle}
                 >
                   {loading
                     ? "Sending..."
@@ -190,20 +133,13 @@ export default function EmailPreferences() {
 
           {step === "verify" && (
             <>
-              <span>STEP 02 / EMAIL VERIFICATION</span>
-              <h3>Check your inbox.</h3>
+              <h2>Check your inbox.</h2>
               <p>
                 If your address is eligible, we've sent
                 a six-digit code to {email}.
               </p>
 
-              <div
-                style={{
-                  display: "grid",
-                  gap: 14,
-                  marginTop: 28,
-                }}
-              >
+              <div className="legal-form">
                 <label htmlFor="preferences-code">
                   Verification code
                 </label>
@@ -221,19 +157,13 @@ export default function EmailPreferences() {
                     )
                   }
                   placeholder="000000"
-                  style={{
-                    ...inputStyle,
-                    textAlign: "center",
-                    letterSpacing: "0.35em",
-                    fontSize: 24,
-                  }}
+                  className="legal-code"
                 />
 
                 <button
                   type="button"
                   disabled={loading || code.length !== 6}
                   onClick={() => updatePreference(false)}
-                  style={buttonStyle}
                 >
                   Unsubscribe from updates
                 </button>
@@ -242,12 +172,7 @@ export default function EmailPreferences() {
                   type="button"
                   disabled={loading || code.length !== 6}
                   onClick={() => updatePreference(true)}
-                  style={{
-                    ...buttonStyle,
-                    background: "transparent",
-                    color: "#e9edf0",
-                    border: "1px solid #414952",
-                  }}
+                  className="legal-button-quiet"
                 >
                   Subscribe to updates
                 </button>
@@ -261,13 +186,7 @@ export default function EmailPreferences() {
                     setMessage("");
                     setError("");
                   }}
-                  style={{
-                    background: "transparent",
-                    border: "none",
-                    color: "#aab3bd",
-                    padding: 12,
-                    cursor: "pointer",
-                  }}
+                  className="legal-button-text"
                 >
                   Use a different email
                 </button>
@@ -277,39 +196,23 @@ export default function EmailPreferences() {
 
           {step === "complete" && (
             <>
-              <span>PREFERENCES UPDATED</span>
-              <h3>All set.</h3>
+              <h2>All set.</h2>
               <p>{message}</p>
 
-              <a
-                href="/"
-                style={{
-                  display: "inline-block",
-                  marginTop: 26,
-                  color: "#fff",
-                  textDecoration: "underline",
-                  textUnderlineOffset: 5,
-                }}
-              >
+              <a href="/" className="legal-return">
                 Return to MyLynkr
               </a>
             </>
           )}
 
           {error && (
-            <p
-              role="alert"
-              style={{
-                marginTop: 20,
-                color: "#ffaaaa",
-              }}
-            >
+            <p role="alert" className="legal-error">
               {error}
             </p>
           )}
 
           {message && step === "verify" && (
-            <p role="status" style={{ marginTop: 20 }}>
+            <p role="status" className="legal-status">
               {message}
             </p>
           )}
@@ -331,19 +234,7 @@ export default function EmailPreferences() {
             </p>
           </section>
         </article>
-
-        <footer className="legal-footer">
-          <span>© {new Date().getFullYear()} MyLynkr</span>
-
-          <nav>
-            <a href="/privacy">Privacy</a>
-            <a href="/terms">Terms</a>
-            <a href="/email-preferences">
-              Email Preferences
-            </a>
-          </nav>
-        </footer>
       </div>
-    </main>
+    </Site>
   );
 }
