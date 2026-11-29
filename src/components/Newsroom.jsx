@@ -80,20 +80,12 @@ function formatDate(date) {
   });
 }
 
-function ArticleImage({ article, eager = false }) {
-  return (
-    <img
-      src={article.cover_image}
-      alt=""
-      loading={eager ? "eager" : "lazy"}
-      className="news-cover"
-    />
-  );
-}
+/* Stories without a cover show the mark on the house. */
+const coverOf = (article) => article.cover_image || "/media/mark.avif";
 
 function Meta({ article }) {
   return (
-    <div className="news-meta">
+    <div className="story-meta">
       <time dateTime={article.published_at}>
         {formatDate(article.published_at)}
       </time>
@@ -102,56 +94,25 @@ function Meta({ article }) {
   );
 }
 
-export function LatestNews() {
-  const { articles, loading, error } = useNews({ limit: 1 });
-  const article = articles[0];
-
-  if (!article) {
-    return (
-      <p className="at-latest-note" role={error ? "alert" : "status"}>
-        {loading
-          ? "Loading the latest update."
-          : error
-            ? "News didn't load. Visit the newsroom to try again."
-            : "Our first official update is on the way."}
-      </p>
-    );
-  }
-
+function LeadStory({ article }) {
   return (
-    <a href={`/news/${article.slug}`} className="at-latest">
-      {article.cover_image && <ArticleImage article={article} />}
-      <time dateTime={article.published_at}>
-        {formatDate(article.published_at)}
-      </time>
-      <h3>{article.title}</h3>
-      <p>{article.excerpt}</p>
-    </a>
-  );
-}
-
-function Featured({ article }) {
-  return (
-    <a
-      href={`/news/${article.slug}`}
-      className={`news-featured ${
-        article.cover_image ? "news-featured-with-image" : ""
-      }`}
-    >
-      {article.cover_image && <ArticleImage article={article} eager />}
+    <a href={`/news/${article.slug}`} className="story-lead">
+      <span className="story-image">
+        <img src={coverOf(article)} alt="" loading="lazy" />
+      </span>
       <div>
         <Meta article={article} />
-        <h2>{article.title}</h2>
-        <p>{article.excerpt}</p>
-        <span className="news-link">Read the story</span>
+        <h3>{article.title}</h3>
+        <p className="lead">{article.excerpt}</p>
+        <span className="text-link">Read the story</span>
       </div>
     </a>
   );
 }
 
-function ArticleRow({ article }) {
+function StoryRow({ article }) {
   return (
-    <a href={`/news/${article.slug}`} className="news-row">
+    <a href={`/news/${article.slug}`} className="story-row">
       <Meta article={article} />
       <div>
         <h3>{article.title}</h3>
@@ -161,9 +122,36 @@ function ArticleRow({ article }) {
   );
 }
 
+function Stories({ articles, loading, error }) {
+  if (!articles.length) {
+    return (
+      <p className="lead" role={error ? "alert" : "status"}>
+        {loading
+          ? "Loading the latest stories."
+          : error
+            ? "The stories didn't load. Refresh the page to try again."
+            : "Our story is just beginning. The first official update is on the way."}
+      </p>
+    );
+  }
+
+  const [lead, ...rest] = articles;
+  return (
+    <>
+      <LeadStory article={lead} />
+      {rest.map((article) => (
+        <StoryRow key={article.id} article={article} />
+      ))}
+    </>
+  );
+}
+
+export function LatestNews() {
+  return <Stories {...useNews({ limit: 3 })} />;
+}
+
 export function NewsroomPage() {
-  const { articles, loading, error } = useNews();
-  const [featured, ...remaining] = articles;
+  const news = useNews();
 
   useEffect(() => {
     document.title = "Newsroom | MyLynkr";
@@ -176,33 +164,13 @@ export function NewsroomPage() {
         text="A closer look at the ideas, progress, and people shaping what's next for connected living."
       />
 
-      <section className="news-paper">
-        {loading ? (
-          <p className="news-note" role="status">
-            Loading the latest stories.
-          </p>
-        ) : error ? (
-          <p className="news-note" role="alert">
-            The newsroom didn't load. Refresh the page to try again.
-          </p>
-        ) : !featured ? (
-          <p className="news-note">
-            Our story is just beginning. Check back for the first official
-            MyLynkr announcement.
-          </p>
-        ) : (
-          <>
-            <Featured article={featured} />
-            {remaining.map((article) => (
-              <ArticleRow key={article.id} article={article} />
-            ))}
-          </>
-        )}
+      <section className="news-paper" data-tone="light">
+        <Stories {...news} />
       </section>
 
-      <section className="news-connect">
+      <section className="news-connect" data-tone="dark">
         <h2>The story is just beginning.</h2>
-        <p>
+        <p className="lead">
           Follow MyLynkr's development, announcements, and future early-access
           opportunities.
         </p>
@@ -243,7 +211,7 @@ export function NewsArticlePage({ slug }) {
                 : "It may have been moved or removed."
           }
         >
-          <a className="at-inline-link" href="/news">
+          <a className="text-link" href="/news">
             Back to the newsroom
           </a>
         </PageHead>
@@ -254,14 +222,16 @@ export function NewsArticlePage({ slug }) {
   return (
     <Site>
       <article>
-        <PageHead title={article.title} text={article.excerpt}>
+        <PageHead
+          title={article.title}
+          text={article.excerpt}
+          image={article.cover_image || "/media/day-dusk.avif"}
+        >
           <Meta article={article} />
         </PageHead>
 
-        <div className="news-paper">
-          <div className="news-story">
-            {article.cover_image && <ArticleImage article={article} eager />}
-
+        <div className="news-paper" data-tone="light">
+          <div className="story-text">
             {articleBlocks(article.content, article.title).map((block, i) => {
               const Block = block.heading ? "h2" : "p";
               return (
@@ -273,7 +243,7 @@ export function NewsArticlePage({ slug }) {
               );
             })}
 
-            <a href="/news" className="news-link">
+            <a href="/news" className="text-link">
               More from the newsroom
             </a>
           </div>

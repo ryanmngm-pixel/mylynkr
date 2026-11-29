@@ -90,9 +90,10 @@ export default function EmailPreferences() {
       <PageHead
         title="Your inbox. Your choice."
         text="Manage the updates you receive from MyLynkr. You're always in control."
+        image="/media/inside.avif"
       />
 
-      <div className="legal-paper">
+      <div className="legal-paper legal-single" data-tone="light">
         <div className="legal-panel">
           {step === "email" && (
             <>
@@ -120,6 +121,7 @@ export default function EmailPreferences() {
                 />
 
                 <button
+                  className="btn btn-ink"
                   type="submit"
                   disabled={loading}
                 >

@@ -1,14 +1,12 @@
-import Site, { PageHead } from "../components/Site.jsx";
-import "./LegalPages.css";
+import LegalPage from "./LegalPage.jsx";
 
 export default function PrivacyPolicy() {
   return (
-    <Site>
-      <PageHead title="Privacy Policy" text="Your privacy matters. Here's how MyLynkr handles the information you share with us.">
-        <p>Draft — November 29, 2026</p>
-      </PageHead>
-
-      <div className="legal-paper">
+    <LegalPage
+      title="Privacy Policy"
+      text="Your privacy matters. Here's how MyLynkr handles the information you share with us."
+      date="Draft — November 29, 2026"
+    >
       <article className="legal-content">
         <section>
           <h2>01. Introduction</h2>
@@ -206,7 +204,6 @@ export default function PrivacyPolicy() {
           </p>
         </section>
       </article>
-      </div>
-    </Site>
+    </LegalPage>
   );
 }

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUp, X } from "lucide-react";
+import Mark from "./Mark.jsx";
 import "./Chat.css";
 
-const LOGO = "/images/mylynkr-logo.png";
 const LIMIT = 1000;
 
 const STARTERS = [
@@ -93,6 +93,21 @@ export default function Chat() {
     }
   }
 
+  const starters = (
+    <div className="chat-starters">
+      {STARTERS.map((question) => (
+        <button
+          type="button"
+          key={question}
+          disabled={busy}
+          onClick={() => ask(question)}
+        >
+          {question}
+        </button>
+      ))}
+    </div>
+  );
+
   return (
     <>
       <button
@@ -102,7 +117,8 @@ export default function Chat() {
         aria-haspopup="dialog"
         onClick={show}
       >
-        <img src={LOGO} alt="" />
+        <Mark />
+        <span aria-hidden="true">Ask MyLynkr</span>
       </button>
 
       <dialog
@@ -113,91 +129,93 @@ export default function Chat() {
         onClick={(event) => event.target === dialog.current && hide()}
       >
         <div className="chat-panel">
-          <header className="chat-header">
-            <img src={LOGO} alt="" />
-            <strong>Ask MyLynkr</strong>
-            <button type="button" aria-label="Close chat" onClick={hide}>
-              <X size={22} />
-            </button>
-          </header>
-
-          <div className="chat-log" ref={log} role="log" aria-live="polite" aria-busy={busy}>
-            <div className="chat-thread">
-              {messages.length === 0 && (
-                <div className="chat-empty">
-                  <h2>What would you like to know?</h2>
-                  <div className="chat-starters">
-                    {STARTERS.map((question) => (
-                      <button
-                        type="button"
-                        key={question}
-                        disabled={busy}
-                        onClick={() => ask(question)}
-                      >
-                        {question}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {messages.map(({ role, content }, i) => (
-                <p className={`chat-message chat-${role}`} key={i}>
-                  <span className="chat-sr-only">
-                    {role === "user" ? "You: " : "MyLynkr: "}
-                  </span>
-                  {content || (
-                    <span className="chat-waiting" role="status" aria-label="Writing an answer">
-                      <i /><i /><i />
-                    </span>
-                  )}
-                </p>
-              ))}
-
-              {error && (
-                <p className="chat-error" role="alert">
-                  {error}
-                </p>
-              )}
+          <aside className="chat-side">
+            <div>
+              <h2>Ask MyLynkr</h2>
+              <p>Answers come from what's published on this site.</p>
             </div>
-          </div>
+            {starters}
+          </aside>
 
-          <form
-            className="chat-form"
-            onSubmit={(event) => {
-              event.preventDefault();
-              ask(draft);
-            }}
-          >
-            <div className="chat-field">
-              <textarea
-                ref={input}
-                rows={1}
-                value={draft}
-                maxLength={LIMIT}
-                placeholder="Ask about MyLynkr"
-                aria-label="Your question"
-                onChange={(event) => setDraft(event.target.value)}
-                onKeyDown={(event) => {
-                  if (
-                    event.key === "Enter" &&
-                    !event.shiftKey &&
-                    !event.nativeEvent.isComposing
-                  ) {
-                    event.preventDefault();
-                    ask(draft);
-                  }
-                }}
-              />
-              <button type="submit" aria-label="Send question" disabled={busy || !draft.trim()}>
-                <ArrowUp size={21} />
+          <div className="chat-main">
+            <header className="chat-header">
+              <Mark />
+              <strong>Ask MyLynkr</strong>
+              <button type="button" aria-label="Close chat" onClick={hide}>
+                <X size={22} strokeWidth={1.75} />
               </button>
+            </header>
+
+            <div className="chat-log" ref={log} role="log" aria-live="polite" aria-busy={busy}>
+              <div className="chat-thread">
+                {messages.length === 0 && (
+                  <div className="chat-empty">
+                    <h3>What would you like to know?</h3>
+                    {starters}
+                  </div>
+                )}
+
+                {messages.map(({ role, content }, i) => (
+                  <div className={`chat-message chat-${role}`} key={i}>
+                    {role === "assistant" && <Mark />}
+                    <p>
+                      <span className="chat-sr-only">
+                        {role === "user" ? "You: " : "MyLynkr: "}
+                      </span>
+                      {content || (
+                        <span className="chat-waiting" role="status" aria-label="Writing an answer">
+                          <i /><i /><i />
+                        </span>
+                      )}
+                    </p>
+                  </div>
+                ))}
+
+                {error && (
+                  <p className="chat-error" role="alert">
+                    {error}
+                  </p>
+                )}
+              </div>
             </div>
-            <small>
-              AI answers can be wrong. Questions are processed by our AI
-              provider, so leave out personal details.
-            </small>
-          </form>
+
+            <form
+              className="chat-form"
+              onSubmit={(event) => {
+                event.preventDefault();
+                ask(draft);
+              }}
+            >
+              <div className="chat-field">
+                <textarea
+                  ref={input}
+                  rows={1}
+                  value={draft}
+                  maxLength={LIMIT}
+                  placeholder="Ask about MyLynkr"
+                  aria-label="Your question"
+                  onChange={(event) => setDraft(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (
+                      event.key === "Enter" &&
+                      !event.shiftKey &&
+                      !event.nativeEvent.isComposing
+                    ) {
+                      event.preventDefault();
+                      ask(draft);
+                    }
+                  }}
+                />
+                <button type="submit" aria-label="Send question" disabled={busy || !draft.trim()}>
+                  <ArrowUp size={21} />
+                </button>
+              </div>
+              <small>
+                AI answers can be wrong. Questions are processed by our AI
+                provider, so leave out personal details.
+              </small>
+            </form>
+          </div>
         </div>
       </dialog>
     </>

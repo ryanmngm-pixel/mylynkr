@@ -1,14 +1,12 @@
-import Site, { PageHead } from "../components/Site.jsx";
-import "./LegalPages.css";
+import LegalPage from "./LegalPage.jsx";
 
 export default function TermsOfUse() {
   return (
-    <Site>
-      <PageHead title="Terms of Use" text="The terms governing your use of the MyLynkr website and early-access waitlist.">
-        <p>Draft — November 12, 2026</p>
-      </PageHead>
-
-      <div className="legal-paper">
+    <LegalPage
+      title="Terms of Use"
+      text="The terms governing your use of the MyLynkr website and early-access waitlist."
+      date="Draft — November 12, 2026"
+    >
       <article className="legal-content">
         <section>
           <h2>01. Acceptance of Terms</h2>
@@ -175,7 +173,6 @@ export default function TermsOfUse() {
           </p>
         </section>
       </article>
-      </div>
-    </Site>
+    </LegalPage>
   );
 }

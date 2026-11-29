@@ -1,117 +1,162 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Menu, X } from "lucide-react";
+import Mark from "./Mark.jsx";
 import "../App.css";
 
-const LOGO = "/images/mylynkr-logo.png";
+const LINKS = [
+  ["/#garage", "The garage"],
+  ["/#day", "A day at home"],
+  ["/#vision", "Our vision"],
+  ["/news", "Newsroom"],
+];
 
 function Brand() {
   return (
-    <a className="at-brand" href="/#top" aria-label="MyLynkr home">
-      <img src={LOGO} alt="" />
+    <a className="brand" href="/#top" aria-label="MyLynkr home">
+      <Mark />
       <span>mylynkr</span>
     </a>
   );
 }
 
 function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const bar = useRef(null);
+  const menu = useRef(null);
+
+  // Takes its colour from whatever section is behind it, and steps aside on the way down.
+  useEffect(() => {
+    const el = bar.current;
+    let frame = 0;
+    let last = window.scrollY;
+
+    const read = () => {
+      frame = 0;
+      const y = window.scrollY;
+      const under = document
+        .elementsFromPoint(window.innerWidth / 2, 34)
+        .find((node) => !el.contains(node));
+      el.dataset.tone = under?.closest("[data-tone]")?.dataset.tone ?? "dark";
+      el.toggleAttribute("data-scrolled", y > 24);
+      if (Math.abs(y - last) < 6) return;
+      el.toggleAttribute("data-away", y > last && y > 300);
+      last = y;
+    };
+    const ask = () => {
+      frame ||= requestAnimationFrame(read);
+    };
+
+    read();
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", ask);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", ask);
+      window.removeEventListener("resize", ask);
+    };
+  }, []);
 
   return (
-    <header className="at-header">
-      <div className="at-header-glass">
-        <Brand />
+    <header className="site-header" ref={bar} data-tone="dark">
+      <Brand />
 
-        <nav
-          id="at-primary-navigation"
-          className={`at-nav ${menuOpen ? "at-nav-open" : ""}`}
-          aria-label="Main navigation"
-        >
-          <a href="/#garage" onClick={() => setMenuOpen(false)}>
-            The garage
+      <nav className="site-nav" aria-label="Main navigation">
+        {LINKS.map(([href, name]) => (
+          <a key={href} href={href}>
+            {name}
           </a>
-          <a href="/#vision" onClick={() => setMenuOpen(false)}>
-            Our vision
-          </a>
-          <a href="/news" onClick={() => setMenuOpen(false)}>
-            Newsroom
-          </a>
-          <a
-            className="at-nav-mobile-cta"
-            href="/#early-access"
-            onClick={() => setMenuOpen(false)}
-          >
-            Stay connected
-          </a>
+        ))}
+      </nav>
+
+      <a className="btn btn-small" href="/#early-access">
+        Stay connected
+      </a>
+
+      <button
+        className="menu-open"
+        type="button"
+        aria-label="Open navigation"
+        aria-haspopup="dialog"
+        onClick={() => menu.current.showModal()}
+      >
+        <Menu size={24} strokeWidth={1.75} />
+      </button>
+
+      <dialog
+        className="menu"
+        ref={menu}
+        aria-label="Navigation"
+        onClick={(event) => event.target.closest("a, .menu-close") && menu.current.close()}
+      >
+        <div className="menu-top">
+          <Brand />
+          <button className="menu-close" type="button" aria-label="Close navigation">
+            <X size={24} strokeWidth={1.75} />
+          </button>
+        </div>
+        <nav>
+          {LINKS.map(([href, name]) => (
+            <a key={href} href={href}>
+              {name}
+            </a>
+          ))}
         </nav>
-
-        <a className="at-header-cta" href="/#early-access">
+        <a className="btn btn-light" href="/#early-access">
           Stay connected
         </a>
-
-        <button
-          className="at-menu-button"
-          type="button"
-          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-          aria-expanded={menuOpen}
-          aria-controls="at-primary-navigation"
-          onClick={() => setMenuOpen((value) => !value)}
-        >
-          {menuOpen ? <X size={21} /> : <Menu size={21} />}
-        </button>
-      </div>
+      </dialog>
     </header>
   );
 }
 
 function Footer() {
   return (
-    <footer className="at-footer">
-      <div className="at-footer-glass">
-        <div className="at-footer-top">
-          <div>
-            <Brand />
-            <p>Connecting what matters.</p>
-          </div>
-
-          <a href="mailto:hello@mylynkr.com">
-            hello@mylynkr.com
-          </a>
+    <footer className="site-footer" data-tone="dark">
+      <div className="footer-top">
+        <div className="footer-brand">
+          <Mark />
+          <p>Connecting what matters.</p>
         </div>
 
-        <div className="at-footer-bottom">
-          <span>
-            © {new Date().getFullYear()} MyLynkr.
-            All rights reserved.
-          </span>
+        <nav aria-label="Explore">
+          <h2>Explore</h2>
+          {LINKS.map(([href, name]) => (
+            <a key={href} href={href}>
+              {name}
+            </a>
+          ))}
+        </nav>
 
-          <nav aria-label="Footer navigation">
-            <a href="/news">Newsroom</a>
-            <a href="/privacy">Privacy</a>
-            <a href="/terms">Terms</a>
-            <a href="/email-preferences">Email preferences</a>
-          </nav>
+        <nav aria-label="Details">
+          <h2>Details</h2>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href="/email-preferences">Email preferences</a>
+        </nav>
+
+        <div>
+          <h2>Contact</h2>
+          <a href="mailto:hello@mylynkr.com">hello@mylynkr.com</a>
         </div>
       </div>
+
+      <div className="footer-word" aria-hidden="true">
+        mylynkr
+      </div>
+      <p className="footer-end">
+        © {new Date().getFullYear()} MyLynkr. All rights reserved. The house and
+        app shown are illustrations of a concept in development.
+      </p>
     </footer>
   );
 }
 
-export function DoorPanels() {
+export function PageHead({ title, text, image = "/media/mark.avif", children }) {
   return (
-    <div className="at-leaf-panels" aria-hidden="true">
-      <i /><i /><i /><i /><i />
-    </div>
-  );
-}
-
-/* Inner pages open on the closed door, with light under it. */
-export function PageHead({ title, text, children }) {
-  return (
-    <div className="at-page-head">
-      <DoorPanels />
-      <div className="at-page-head-copy">
+    <div className="page-head" data-tone="dark">
+      <img src={image} alt="" fetchPriority="high" />
+      <div className="page-head-copy">
         <h1>{title}</h1>
-        {text && <p>{text}</p>}
+        {text && <p className="lead">{text}</p>}
         {children}
       </div>
     </div>
@@ -125,8 +170,21 @@ export default function Site({ children }) {
     if (id) document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
   }, []);
 
+  // Buttons and panels catch the light under the cursor.
+  useEffect(() => {
+    const follow = (event) => {
+      const el = event.target.closest?.(".btn, .panel");
+      if (!el) return;
+      const box = el.getBoundingClientRect();
+      el.style.setProperty("--x", `${event.clientX - box.left}px`);
+      el.style.setProperty("--y", `${event.clientY - box.top}px`);
+    };
+    document.addEventListener("pointermove", follow, { passive: true });
+    return () => document.removeEventListener("pointermove", follow);
+  }, []);
+
   return (
-    <div className="at-site">
+    <div className="site">
       <Header />
       <main>{children}</main>
       <Footer />

@@ -46,7 +46,8 @@ export const facts = [
   "Anyone can join the updates list with an email address in the signup form at the bottom of the homepage. Joining is not a purchase, reservation, investment, or promise of access.",
   "Subscribers can manage or stop emails at mylynkr.com/email-preferences.",
   "The updates list collects the email address the subscriber provides. MyLynkr does not sell subscriber email addresses. It does not currently ask subscribers for payment information, home addresses, or garage access credentials.",
-  "Service providers are Supabase (signup storage), Resend (email delivery) Vercel (website hosting), and Vercel AI Gateway with AI model providers such as Anthropic (website chat). MyLynkr does not save chat conversations to its own database. The full draft policy is at mylynkr.com/privacy and the draft terms are at mylynkr.com/terms.",
+  "Service providers are Supabase (signup storage), Resend (email delivery), Vercel (website hosting), and Vercel AI Gateway with AI model providers such as Anthropic (website chat). MyLynkr does not save chat conversations to its own database. The full draft policy is at mylynkr.com/privacy and the draft terms are at mylynkr.com/terms.",
+  "The house and the phone pictured on the site are computer-generated illustrations of a concept in development, not photographs or a finished product.",
   "News is published at mylynkr.com/news.",
   "Contact: hello@mylynkr.com.",
 ];
