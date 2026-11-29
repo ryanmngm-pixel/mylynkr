@@ -1,7 +1,7 @@
 import process from "node:process";
 import { facts, garage, hero, signup, vision } from "../src/content.js";
 
-const MODEL = "anthropic/claude-haiku-5.5";
+const MODEL = "openai/gpt-4.1-mini";
 const NEWS_TTL = 5 * 60 * 1000;
 
 let news = { text: "", at: 0 };

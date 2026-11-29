@@ -522,6 +522,11 @@ img {
   .footer-brand {
     grid-column: 1 / -1;
   }
+
+  /* Clears the fixed chat button. */
+  .footer-end {
+    padding-right: 84px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

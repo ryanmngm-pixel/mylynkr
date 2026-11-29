@@ -105,7 +105,7 @@ export default function PrivacyPolicy() {
             </li>
             <li>
               <strong>Vercel AI Gateway and AI model
-              providers, such as Anthropic</strong> — processing
+              providers, such as OpenAI</strong> — processing
               of website chat messages to generate answers.
             </li>
           </ul>
