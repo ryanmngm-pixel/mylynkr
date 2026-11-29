@@ -58,7 +58,7 @@ ${newsText || "No news is available right now."}
 </site>`;
 }
 
-// shortcut: counts per server instance only, add a Vercel Firewall rate limit before heavy traffic.
+// shortcut: counts per server instance only, the Vercel Firewall rule "Limit chat requests" is the main limit.
 const hits = new Map();
 
 function rateLimited(ip) {
@@ -67,10 +67,10 @@ function rateLimited(ip) {
 
   const entry = hits.get(ip);
   if (!entry || now > entry.until) {
-    hits.set(ip, { count: 1, until: now + 10 * 60 * 1000 });
+    hits.set(ip, { count: 1, until: now + 60 * 60 * 1000 });
     return false;
   }
-  return ++entry.count > 20;
+  return ++entry.count > 15;
 }
 
 function validMessages(messages) {
@@ -130,7 +130,7 @@ export async function POST(request) {
 
   const ip = request.headers.get("x-real-ip") || "local";
   if (rateLimited(ip)) {
-    return fail(429, "That's a lot of questions at once. Try again in a few minutes.");
+    return fail(429, "You've reached 15 questions for this hour. Try again later, or email hello@mylynkr.com.");
   }
 
   let messages;

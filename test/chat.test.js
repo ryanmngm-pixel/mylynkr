@@ -68,6 +68,8 @@ test("hides upstream failures and limits repeated requests", async () => {
   assert.equal((await post([user("Hi")], { ip: "fail" })).status, 502);
   upstreamStatus = 200;
   let last;
-  for (let i = 0; i < 21; i++) last = await post([user("Hi")], { ip: "busy" });
+  for (let i = 0; i < 15; i++) last = await post([user("Hi")], { ip: "busy" });
+  assert.equal(last.status, 200);
+  last = await post([user("Hi")], { ip: "busy" });
   assert.equal(last.status, 429);
 });

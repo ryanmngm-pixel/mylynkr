@@ -62,7 +62,12 @@ export default function Chat() {
 
       if (!response.ok) {
         const body = await response.json().catch(() => ({}));
-        throw new Error(body.error);
+        throw new Error(
+          body.error ||
+            (response.status === 429
+              ? "You've reached the question limit for now. Try again later, or email hello@mylynkr.com."
+              : "")
+        );
       }
 
       const reader = response.body
