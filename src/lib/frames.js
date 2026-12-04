@@ -21,6 +21,7 @@ export class FrameSequence {
     this.images = new Map();
     this.decoding = new Set();
     this.at = 0;
+    this.speed = 0;
     this.resting = false;
     this.worker = new Worker(new URL("./decode.worker.js", import.meta.url), {
       type: "module",
@@ -81,22 +82,31 @@ export class FrameSequence {
     return best;
   }
 
-  /* A few at a time, nearest the playhead first, so a fast scroll never queues. */
+  /*
+    A few at a time, nearest the playhead first and mostly ahead of it, so a
+    fast scroll never queues. During a flick only every other frame is decoded.
+  */
   decodeNear() {
     if (this.resting) return;
     const i = Math.round(this.at);
+    const dir = this.speed < 0 ? -1 : 1;
+    const stride = Math.abs(this.speed) > 1.5 ? 2 : 1;
     const reach = Math.floor(this.limit / 2) - 1;
     const loaded = Object.keys(this.blobs).filter((k) => this.blobs[k]);
-    const wanted = [this.nearest(loaded.map(Number), i)];
-    for (let k = 0; k <= reach; k++) wanted.push(i + k, i - k);
+    const wanted = [this.nearest(loaded.map(Number), i), i];
+    for (let k = 1; k <= reach; k++) {
+      wanted.push(i + dir * k * stride);
+      if (k <= reach / 2) wanted.push(i - dir * k);
+    }
     for (const k of wanted) {
-      if (this.decoding.size >= 3) return;
-      this.decode(k);
+      if (this.decoding.size >= 4) return;
+      this.decode(stride === 2 && k !== i ? k - (k % 2) : k);
     }
   }
 
   /* Draws position `x` (fractional). Returns false until a frame is ready. */
   draw(context, x) {
+    this.speed = this.speed * 0.6 + (x - this.at) * 0.4;
     this.at = x;
     this.resting = false;
     this.decodeNear();

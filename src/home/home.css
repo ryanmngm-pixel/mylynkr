@@ -693,6 +693,7 @@
   object-fit: cover;
   object-position: 50% 62%;
   transform: scale(calc(1.09 - var(--p) * 0.09));
+  will-change: transform;
 }
 
 .day-shade {
@@ -751,6 +752,7 @@
 .day-arc {
   bottom: 78px;
   height: 64px;
+  container-type: size;
 }
 
 .day-arc svg {
@@ -772,8 +774,11 @@
   --moon: clamp(0%, calc((var(--p) - 0.66) * 500%), 100%);
 
   position: absolute;
-  left: calc(var(--p) * 100%);
-  top: calc(6.67% + 86.67% * 4 * (var(--p) - 0.5) * (var(--p) - 0.5));
+  top: 0;
+  left: 0;
+  /* moved with translate, not left/top, so scrolling never re-lays out the page */
+  translate: calc(var(--p) * 100cqw) calc(6.67cqh + 86.67cqh * 4 * (var(--p) - 0.5) * (var(--p) - 0.5));
+  will-change: translate;
 }
 
 /* warm glow, cool glow, then the disc on top */

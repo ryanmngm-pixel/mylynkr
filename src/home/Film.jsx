@@ -5,8 +5,8 @@ import { STILL, matches, smooth, useScrub } from "../lib/scroll.js";
 
 const TALL = "(max-aspect-ratio: 4/5)";
 const CUTS = {
-  wide: { dir: "/media/film/d", count: 84, digits: 3, width: 1920, height: 1080 },
-  tall: { dir: "/media/film/p", count: 56, digits: 3, width: 864, height: 1536 },
+  wide: { dir: "/media/film/d", count: 167, digits: 3, width: 1920, height: 1080 },
+  tall: { dir: "/media/film/p", count: 111, digits: 3, width: 864, height: 1536 },
 };
 
 /* The scroll film: up the drive, under the door, into the light. */
@@ -36,7 +36,8 @@ export default function Film() {
     const sequence = new FrameSequence(
       frameUrls(cut.dir, cut.count, cut.digits),
       () => paint(),
-      14
+      // decoded frames kept around the playhead, so a quick flick still finds them
+      24
     );
     let p = 0;
     let onScreen = true;

@@ -24,7 +24,8 @@ export function progressOf(el) {
 
 /*
   Eases --p (and paint) toward the section's scroll progress. With `steps` it
-  comes to rest on a whole step, so a film never stops between two frames.
+  follows the scroll freely while moving, then settles on a whole step once
+  scrolling stops, so a film never rests between two frames.
 */
 export function useScrub(ref, paint, { enabled = true, steps = 0 } = {}) {
   const latest = useRef(paint);
@@ -36,14 +37,12 @@ export function useScrub(ref, paint, { enabled = true, steps = 0 } = {}) {
     if (!enabled) return;
 
     const el = ref.current;
-    const aim = () => {
-      const p = progressOf(el);
-      return steps ? Math.round(p * steps) / steps : p;
-    };
-    let at = aim();
+    const settle = (p) => (steps ? Math.round(p * steps) / steps : p);
+    let at = settle(progressOf(el));
     let goal = at;
     let frame = 0;
     let before = 0;
+    let rest = 0;
 
     const draw = () => {
       el.style.setProperty("--p", at.toFixed(4));
@@ -57,11 +56,16 @@ export function useScrub(ref, paint, { enabled = true, steps = 0 } = {}) {
       draw();
       frame = at === goal ? 0 : requestAnimationFrame(tick);
     };
-    const measure = () => {
-      goal = aim();
+    const go = (next) => {
+      goal = next;
       if (at === goal || frame) return;
       before = performance.now();
       frame = requestAnimationFrame(tick);
+    };
+    const measure = () => {
+      go(progressOf(el));
+      clearTimeout(rest);
+      if (steps) rest = setTimeout(() => go(settle(goal)), 160);
     };
 
     draw();
@@ -69,6 +73,7 @@ export function useScrub(ref, paint, { enabled = true, steps = 0 } = {}) {
     window.addEventListener("resize", measure);
     return () => {
       cancelAnimationFrame(frame);
+      clearTimeout(rest);
       window.removeEventListener("scroll", measure);
       window.removeEventListener("resize", measure);
     };
