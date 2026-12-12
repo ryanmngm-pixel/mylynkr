@@ -2,7 +2,7 @@ import { LatestNews } from "./components/Newsroom.jsx";
 import Site from "./components/Site.jsx";
 import Day from "./home/Day.jsx";
 import EarlyAccess from "./home/EarlyAccess.jsx";
-import Film from "./home/Film.jsx";
+import Hero from "./home/Hero.jsx";
 import Garage from "./home/Garage.jsx";
 import Vision from "./home/Vision.jsx";
 import "./home/home.css";
@@ -29,7 +29,7 @@ function News() {
 export default function App() {
   return (
     <Site>
-      <Film />
+      <Hero />
       <Garage />
       <Day />
       <Vision />
