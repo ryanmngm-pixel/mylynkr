@@ -12,11 +12,8 @@ function News() {
     <section id="updates" className="section updates" data-tone="light">
       <div className="section-inner">
         <header className="section-head section-head-split">
-          <div>
-            <p className="chip">Newsroom</p>
-            <h2>Follow what comes next.</h2>
-          </div>
-          <a href="/news" className="btn btn-glass">
+          <h2>Follow what comes next.</h2>
+          <a href="/news" className="btn btn-light">
             Visit the newsroom
           </a>
         </header>

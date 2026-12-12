@@ -28,7 +28,7 @@ export default function LegalPage({ title, text, date, children }) {
 
   return (
     <Site>
-      <PageHead title={title} text={text} chip="Legal">
+      <PageHead title={title} text={text}>
         <p>{date}</p>
       </PageHead>
 

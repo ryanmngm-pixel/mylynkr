@@ -4,7 +4,7 @@ import { signup } from "../content.js";
 
 function SubscriptionSuccess({ onReset }) {
   return (
-    <div className="joined glass" role="status" aria-live="polite">
+    <div className="joined" role="status" aria-live="polite">
       <div className="joined-visual">
         <div className="joined-orbit joined-orbit-one" />
         <div className="joined-orbit joined-orbit-two" />
@@ -128,15 +128,16 @@ export default function EarlyAccess() {
 
   return (
     <section id="early-access" className="section signup" data-tone="light">
-      <div className="signup-panel">
-        <div className="signup-orb signup-orb-1" aria-hidden="true" />
-        <div className="signup-orb signup-orb-2" aria-hidden="true" />
+      <div className="signup-panel night">
+        <picture className="signup-module" aria-hidden="true">
+          <source type="image/avif" srcSet="/media/home/module-hero.avif" />
+          <img src="/media/home/module-hero.webp" alt="" width="1227" height="809" loading="lazy" decoding="async" />
+        </picture>
       <div className="signup-copy">
         {status === "success" ? (
           <SubscriptionSuccess onReset={resetForm} />
         ) : (
           <>
-            <p className="chip">Updates</p>
             <h2>
               {signup.title.map((line) => (
                 <span key={line}>{line} </span>
@@ -145,7 +146,7 @@ export default function EarlyAccess() {
             <p className="lead">{signup.text}</p>
 
             {status === "existing" ? (
-              <div className="signup-known glass" role="status">
+              <div className="signup-known" role="status">
                 <CheckCircle2 size={28} />
                 <p>{message}</p>
 
@@ -159,7 +160,7 @@ export default function EarlyAccess() {
               </div>
             ) : (
               <form
-                className="signup-form glass"
+                className="signup-form"
                 onSubmit={handleSubmit}
               >
                 <label className="sr-only" htmlFor="at-email">
@@ -191,7 +192,7 @@ export default function EarlyAccess() {
                 />
 
                 <button
-                  className="btn btn-ink"
+                  className="btn btn-light"
                   type="submit"
                   disabled={status === "submitting"}
                 >

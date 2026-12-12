@@ -100,7 +100,7 @@ function Header() {
             </a>
           ))}
         </nav>
-        <a className="btn btn-accent" href="/#early-access">
+        <a className="btn btn-ink" href="/#early-access">
           Join updates
         </a>
       </dialog>
@@ -143,10 +143,10 @@ function Footer() {
         <div className="footer-word" aria-hidden="true">
           mylynkr
         </div>
-        <p className="footer-end">
-          © {new Date().getFullYear()} MyLynkr. All rights reserved. Products and
-          features shown are concepts in development.
-        </p>
+        <div className="footer-end">
+          <p>© {new Date().getFullYear()} MyLynkr. All rights reserved.</p>
+          <p>Products and features shown are concepts in development.</p>
+        </div>
       </div>
     </footer>
   );
@@ -155,15 +155,10 @@ function Footer() {
 const PRODUCT = "/media/home/module-hero.webp";
 
 /* Giant type beside a picture: the module in soft 3D unless the page has a photo of its own. */
-export function PageHead({ title, text, image, chip, children }) {
+export function PageHead({ title, text, image, children }) {
   return (
     <div className="page-head" data-tone="light">
-      <div className="glow" aria-hidden="true">
-        <i />
-        <i />
-      </div>
       <div className="page-head-copy">
-        {chip && <p className="chip">{chip}</p>}
         <h1>{title}</h1>
         {text && <p className="lead">{text}</p>}
         {children}

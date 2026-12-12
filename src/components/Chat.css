@@ -10,20 +10,20 @@
   width: var(--size);
   height: var(--size);
   padding: 0;
-  border-radius: 24px;
+  border-radius: 22px;
   border: 0;
-  background: var(--grad);
+  background: linear-gradient(180deg, #2c3038, #15171b);
   box-shadow:
-    inset 4px 5px 10px rgba(255, 255, 255, 0.4),
-    inset -5px -6px 12px rgba(20, 10, 80, 0.25),
-    10px 14px 28px rgba(70, 70, 200, 0.35);
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 0 1px rgba(0, 0, 0, 0.2),
+    0 14px 30px -10px rgba(21, 23, 27, 0.55);
   color: #fff;
   cursor: pointer;
   transition: scale 0.4s var(--out), opacity 0.2s ease;
 }
 
 .chat-bubble .mark {
-  width: 34px;
+  width: 28px;
 }
 
 .chat-bubble span {
@@ -31,7 +31,7 @@
   right: calc(100% + 12px);
   padding: 9px 16px;
   border-radius: 999px;
-  background: rgba(11, 16, 32, 0.82);
+  background: rgba(21, 23, 27, 0.86);
   backdrop-filter: blur(16px);
   font-size: 15px;
   font-weight: 500;
@@ -43,7 +43,7 @@
 }
 
 .chat-bubble:hover {
-  scale: 1.06;
+  scale: 1.04;
 }
 
 .chat-bubble:is(:hover, :focus-visible) span {
@@ -63,7 +63,7 @@
    the bubble, then the clip grows to the full panel. */
 .chat {
   --open-ease: cubic-bezier(0.32, 0.72, 0, 1);
-  --shut: inset(calc(100% - 64px) 0 0 calc(100% - 64px) round 24px 9px 24px 9px);
+  --shut: inset(calc(100% - 64px) 0 0 calc(100% - 64px) round 22px);
 
   position: fixed;
   inset: auto 24px 24px auto;
@@ -76,7 +76,7 @@
   padding: 0;
   border: 0;
   overflow: hidden;
-  background: #f4f5f7;
+  background: var(--bg);
   color: var(--ink);
   clip-path: var(--shut);
   transition:
@@ -86,7 +86,7 @@
 }
 
 .chat[open] {
-  clip-path: inset(0 round 44px 14px 44px 14px);
+  clip-path: inset(0 round 32px);
 }
 
 .chat::backdrop {
@@ -137,27 +137,17 @@ html:has(.chat[open]) {
   padding: clamp(26px, 2.8vw, 44px);
   overflow: hidden;
   background:
-    radial-gradient(circle at 80% 18%, rgba(141, 184, 255, 0.9), transparent 50%),
-    radial-gradient(circle at 12% 92%, rgba(255, 175, 130, 0.9), transparent 48%),
-    linear-gradient(160deg, #6e5cff, #2f6bff);
+    radial-gradient(120% 70% at 80% -10%, #2b2f38, transparent 60%),
+    linear-gradient(180deg, var(--night-2), var(--night));
   color: #fff;
-}
-
-.chat-side::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(to top, rgba(25, 15, 90, 0.55), transparent 60%);
 }
 
 .chat-side h2,
 .chat-empty h3 {
   margin: 0;
   font-size: clamp(34px, 3.2vw, 54px);
-  font-weight: 500;
-  letter-spacing: -0.052em;
+  font-weight: 600;
+  letter-spacing: -0.045em;
   line-height: 1.02;
   text-wrap: balance;
 }
@@ -165,7 +155,7 @@ html:has(.chat[open]) {
 .chat-side p {
   max-width: 26ch;
   margin: 14px 0 0;
-  color: #c9d3e2;
+  color: var(--on-night-2);
 }
 
 .chat-starters {
@@ -176,18 +166,20 @@ html:has(.chat[open]) {
 
 .chat-starters button {
   padding: 13px 18px;
-  border: 1px solid rgba(238, 243, 251, 0.16);
-  border-radius: 18px 6px 18px 6px;
-  background: rgba(40, 47, 60, 0.82);
+  border: 0;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   color: inherit;
   font-size: 15px;
   text-align: left;
-  transition: background 0.25s ease, transform 0.5s var(--out);
+  transition: background-color 0.25s ease;
 }
 
 .chat-starters button:hover {
-  background: rgba(70, 80, 98, 0.9);
-  transform: translateX(5px);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 /* ---------- the conversation ---------- */
@@ -235,14 +227,14 @@ html:has(.chat[open]) {
   height: 48px;
   margin-left: auto;
   border: 0;
-  border-radius: 18px 6px 18px 6px;
-  background: #e5e8ed;
+  border-radius: 50%;
+  background: rgba(21, 23, 27, 0.05);
   color: inherit;
-  transition: background 0.25s ease;
+  transition: background-color 0.25s ease;
 }
 
 .chat-header button:hover {
-  background: #d6dbe3;
+  background: rgba(21, 23, 27, 0.09);
 }
 
 .chat-log {
@@ -301,9 +293,9 @@ html:has(.chat[open]) {
   flex: none;
   width: 36px;
   height: 36px;
-  padding: 8px 7px;
-  border-radius: 12px;
-  background: var(--grad);
+  padding: 9px 8px;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #2c3038, #15171b);
   color: #fff;
 }
 
@@ -318,15 +310,15 @@ html:has(.chat[open]) {
 
 .chat-user p {
   padding: 13px 20px;
-  border-radius: 24px 24px 7px 24px;
-  background: var(--grad);
+  border-radius: 22px 22px 6px 22px;
+  background: var(--night-2);
   color: #fff;
 }
 
 .chat-error {
   margin: 0;
   padding: 16px 20px;
-  border-radius: 18px 6px 18px 6px;
+  border-radius: 14px;
   background: #fbe9e5;
   color: #7c2413;
   font-size: 16px;
@@ -343,7 +335,7 @@ html:has(.chat[open]) {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--violet);
+  background: var(--ink-3);
   animation: chat-wait 1.2s ease-in-out infinite;
 }
 
@@ -380,14 +372,18 @@ html:has(.chat[open]) {
   align-items: flex-end;
   gap: 8px;
   padding: 8px 8px 8px 22px;
-  border-radius: 28px 10px 28px 10px;
-  border: 1px solid #b9c2cf;
+  border-radius: 26px;
   background: #fff;
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 10px 24px -14px rgba(21, 23, 27, 0.3);
+  transition: box-shadow 0.25s ease;
 }
 
 .chat-field:focus-within {
-  border-color: var(--blue);
-  outline: 1px solid var(--blue);
+  box-shadow:
+    0 0 0 1px rgba(21, 23, 27, 0.25),
+    0 10px 24px -14px rgba(21, 23, 27, 0.3);
 }
 
 .chat-field textarea {
@@ -406,7 +402,7 @@ html:has(.chat[open]) {
 }
 
 .chat-field textarea::placeholder {
-  color: #5d6878;
+  color: var(--ink-3);
 }
 
 .chat-field button {
@@ -417,7 +413,7 @@ html:has(.chat[open]) {
   height: 48px;
   border: 0;
   border-radius: 50%;
-  background: var(--grad);
+  background: linear-gradient(180deg, #2c3038, #15171b);
   color: #fff;
   transition: opacity 0.25s ease, scale 0.35s var(--out);
 }
@@ -436,7 +432,7 @@ html:has(.chat[open]) {
   margin-top: 12px;
   font-size: 13px;
   line-height: 1.4;
-  color: #566274;
+  color: var(--ink-3);
 }
 
 .chat-sr-only {
@@ -475,8 +471,8 @@ html:has(.chat[open]) {
   }
 
   .chat-empty .chat-starters button {
-    border-color: transparent;
-    background: #e3e8f0;
+    background: rgba(21, 23, 27, 0.05);
+    box-shadow: none;
   }
 }
 

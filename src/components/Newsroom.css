@@ -21,9 +21,7 @@
   padding: clamp(28px, 4vw, 48px);
   border-radius: var(--radius);
   background: var(--surface);
-  box-shadow:
-    inset 6px 6px 14px rgba(255, 255, 255, 0.95),
-    18px 26px 52px rgba(40, 55, 100, 0.1);
+  box-shadow: var(--lift);
   max-width: none;
 }
 
@@ -33,21 +31,8 @@
   gap: 18px;
   padding: clamp(14px, 1.4vw, 20px);
   border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow:
-    inset 6px 6px 14px rgba(255, 255, 255, 0.95),
-    inset -8px -10px 22px rgba(40, 55, 100, 0.06),
-    18px 26px 52px rgba(40, 55, 100, 0.1);
-  transition: transform 0.6s var(--out), box-shadow 0.6s var(--out);
-}
-
-.story-lead:hover,
-.story-row:hover {
-  transform: translateY(-4px);
-  box-shadow:
-    inset 6px 6px 14px rgba(255, 255, 255, 0.95),
-    inset -8px -10px 22px rgba(40, 55, 100, 0.06),
-    24px 34px 64px rgba(40, 55, 100, 0.16);
+  background: linear-gradient(180deg, #fdfdfd, #f7f8f9);
+  box-shadow: var(--lift);
 }
 
 .story-lead {
@@ -69,22 +54,23 @@
   border-radius: calc(var(--radius) - 10px);
   overflow: hidden;
   background: var(--bg-2);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 .story-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 1s var(--out);
+  transition: transform 1.2s var(--out);
 }
 
-.story-lead:hover .story-image img {
-  transform: scale(1.03);
+:is(.story-lead, .story-row):hover .story-image img {
+  transform: scale(1.025);
 }
 
 .story-lead h3 {
   font-size: clamp(30px, 3.2vw, 56px);
-  letter-spacing: -0.05em;
+  letter-spacing: -0.045em;
 }
 
 .story-row h3 {
@@ -106,17 +92,14 @@
   flex-wrap: wrap;
   gap: 8px;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 540;
   color: var(--ink-2);
 }
 
 .story-meta > * {
-  padding: 6px 12px;
+  padding: 5px 11px;
   border-radius: 999px;
-  background: var(--bg);
-  box-shadow:
-    inset 3px 3px 7px rgba(165, 178, 205, 0.45),
-    inset -3px -3px 7px rgba(255, 255, 255, 0.95);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 
 /* ---------- newsroom page ---------- */
@@ -132,11 +115,13 @@
   padding: clamp(40px, 6vw, 96px);
   border-radius: var(--radius-l);
   overflow: hidden;
-  background: var(--grad);
+  background:
+    radial-gradient(120% 80% at 75% -10%, #2b2f38, transparent 60%),
+    linear-gradient(180deg, var(--night-2), var(--night));
   color: #fff;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    0 30px 70px rgba(90, 80, 230, 0.3);
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 40px 80px -30px rgba(16, 18, 21, 0.5);
 }
 
 .news-connect-wrap {
@@ -144,13 +129,14 @@
 }
 
 .news-connect h2 {
+  color: #fff;
   font-size: clamp(40px, 6vw, 104px);
   letter-spacing: -0.045em;
   line-height: 0.92;
 }
 
 .news-connect .lead {
-  color: rgba(255, 255, 255, 0.86);
+  color: var(--on-night-2);
 }
 
 /* ---------- an article ---------- */
@@ -161,16 +147,14 @@
   margin: 0 auto;
   padding: clamp(28px, 5vw, 64px);
   border-radius: var(--radius-l);
-  background: var(--surface);
-  box-shadow:
-    inset 6px 6px 14px rgba(255, 255, 255, 0.95),
-    18px 26px 52px rgba(40, 55, 100, 0.1);
+  background: linear-gradient(180deg, #fdfdfd, #f8f9fa);
+  box-shadow: var(--lift);
 }
 
 .story-text p {
   font-size: clamp(18px, 1.3vw, 20px);
   line-height: 1.7;
-  color: #283047;
+  color: #2c3038;
 }
 
 .story-text p + p,

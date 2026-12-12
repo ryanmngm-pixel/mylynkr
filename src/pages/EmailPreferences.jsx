@@ -90,7 +90,6 @@ export default function EmailPreferences() {
       <PageHead
         title="Your inbox. Your choice."
         text="Manage the updates you receive from MyLynkr. You're always in control."
-        chip="Email preferences"
       />
 
       <div className="legal-paper legal-single" data-tone="light">

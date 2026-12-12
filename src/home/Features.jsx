@@ -1,4 +1,5 @@
-import { Car, DoorOpen, KeyRound, Route, ShieldCheck } from "lucide-react";
+import { Car, DoorOpen, Route, ShieldCheck } from "lucide-react";
+import Mark from "../components/Mark.jsx";
 import { garage } from "../content.js";
 
 const GOALS = [
@@ -19,48 +20,55 @@ export default function Features() {
   return (
     <section className="section features" id="garage" data-tone="light">
       <div className="section-inner">
-        <header className="section-head">
-          <p className="chip">The first product · Design goals</p>
+        <header className="section-head section-head-split">
           <h2>
             One module.
             <br />
-            <span className="grad-text">The whole garage.</span>
+            The whole garage.
           </h2>
           <p className="lead">{garage.text[0]}</p>
         </header>
 
         <div className="features-grid">
-          <div className="feature-app glass" aria-label="An illustration of the MyLynkr app">
-            <div className="app-top">
-              <span className="app-icon">
-                <KeyRound size={18} strokeWidth={2.2} />
-              </span>
-              <div>
-                <strong>Garage</strong>
-                <span>Home</span>
+          <div className="feature-app" aria-label="An illustration of the MyLynkr app">
+            <div className="app-screen glass">
+              <div className="app-top">
+                <span className="app-icon">
+                  <Mark />
+                </span>
+                <div>
+                  <strong>Garage</strong>
+                  <span>Home</span>
+                </div>
+                <span className="app-tag">Concept</span>
               </div>
-              <span className="app-tag">Concept</span>
+
+              <div>
+                <p className="app-state">Closed</p>
+                <p className="app-sub">Closed behind you at 7:42 AM</p>
+              </div>
+
+              <div className="app-door" aria-hidden="true">
+                {[0, 1, 2, 3, 4, 5].map((i) => (
+                  <i key={i} />
+                ))}
+              </div>
+
+              <ol className="app-log">
+                {LOG.map(([what, when]) => (
+                  <li key={when}>
+                    <span>{what}</span>
+                    <time>{when}</time>
+                  </li>
+                ))}
+              </ol>
             </div>
-            <p className="app-state">Closed</p>
-            <div className="app-door" aria-hidden="true">
-              {[0, 1, 2, 3, 4].map((i) => (
-                <i key={i} />
-              ))}
-            </div>
-            <ol className="app-log">
-              {LOG.map(([what, when]) => (
-                <li key={when} className="neo-in">
-                  <span>{what}</span>
-                  <time>{when}</time>
-                </li>
-              ))}
-            </ol>
           </div>
 
-          {GOALS.map(({ icon: Icon, title, text }, i) => (
-            <article key={title} className="feature clay" style={{ "--i": i }}>
-              <span className="feature-icon" aria-hidden="true">
-                <Icon size={26} strokeWidth={2} />
+          {GOALS.map(({ icon: Icon, title, text }) => (
+            <article key={title} className="feature clay">
+              <span className="feature-icon neo-in" aria-hidden="true">
+                <Icon size={22} strokeWidth={1.6} />
               </span>
               <div>
                 <h3>{title}</h3>
@@ -69,7 +77,9 @@ export default function Features() {
             </article>
           ))}
 
-          <p className="feature-note">{garage.status}. Features describe what we're designing toward, not a finished product.</p>
+          <p className="feature-note">
+            {garage.status}. These are the goals we're designing toward, not features of a finished product.
+          </p>
         </div>
       </div>
     </section>

@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import Mark from "../components/Mark.jsx";
 import { hero } from "../content.js";
 import "./hero.css";
 
@@ -28,21 +27,20 @@ function Door() {
     <div className="tile tile-door glass" data-open={open || undefined}>
       <div className="door-top">
         <span className="tile-label">Garage door</span>
-        <span className="door-live">
-          <i /> Concept
-        </span>
+        <span className="tile-note">Concept</span>
       </div>
       <div className="door-view" aria-hidden="true">
-        <div className="door-light" />
-        {[0, 1, 2, 3].map((i) => (
-          <span key={i} className="door-slat" style={{ "--i": i }} />
-        ))}
+        <div className="door-bay">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <span key={i} className="door-slat" style={{ "--i": i }} />
+          ))}
+        </div>
       </div>
       <div className="door-bottom">
         <strong aria-live="polite">{open ? "Open" : "Closed"}</strong>
         <button
           type="button"
-          className="clay-switch"
+          className="switch"
           aria-pressed={open}
           aria-label={open ? "Close the garage door" : "Open the garage door"}
           onClick={() => setOpen(!open)}
@@ -54,12 +52,11 @@ function Door() {
   );
 }
 
-/* The top of the home page: giant type over a bento of glass and clay. */
+/* The top of the home page: giant type over a bento of glass and soft solids. */
 export default function Hero() {
   return (
     <section className="hero" id="top" data-tone="light">
       <div className="hero-glow" aria-hidden="true">
-        <i />
         <i />
         <i />
       </div>
@@ -68,7 +65,7 @@ export default function Hero() {
         <p className="chip">In development</p>
         <h1 className="hero-title">
           <span>{hero.title[0]}</span>
-          <em>{hero.title[1]}</em>
+          <span>{hero.title[1]}</span>
         </h1>
         <p className="hero-lead">{hero.text}</p>
       </header>
@@ -82,7 +79,7 @@ export default function Hero() {
           />
           <figcaption>
             <span className="tile-label">The MyLynkr module</span>
-            <span className="tile-note">Concept design. Computer-generated.</span>
+            <span className="tile-note">Concept design, computer-generated.</span>
           </figcaption>
         </figure>
 
@@ -90,31 +87,16 @@ export default function Hero() {
 
         <figure className="tile tile-top clay">
           <Module view="top" alt="The module from above, its spun aluminium top and etched mark" />
-          <figcaption className="tile-label">Spun aluminium</figcaption>
+          <figcaption className="tile-label">Spun aluminium top</figcaption>
         </figure>
 
-        <div className="tile tile-mark glass">
-          <Mark />
-        </div>
-
-        <div className="tile tile-first clay">
-          <span className="tile-big">01</span>
-          <span className="tile-label">Starting with the garage</span>
-        </div>
-
-        <div className="tile tile-flow neo">
-          <span className="tile-label">How it should feel</span>
-          <ol>
-            <li>Arrive</li>
-            <li>Open</li>
-            <li>Close</li>
-          </ol>
-        </div>
-
-        <a className="tile tile-join" href="#early-access">
-          <span className="tile-label">Be here from the beginning</span>
-          <span className="join-cta">
-            Join the updates <ArrowUpRight size={20} strokeWidth={2} aria-hidden="true" />
+        <a className="tile tile-join night" href="#early-access">
+          <span className="join-arrow" aria-hidden="true">
+            <ArrowUpRight size={20} strokeWidth={1.75} />
+          </span>
+          <span>
+            <span className="tile-label">Follow the build</span>
+            <span className="tile-note">Join the updates list.</span>
           </span>
         </a>
       </div>

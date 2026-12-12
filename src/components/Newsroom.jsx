@@ -160,7 +160,6 @@ export function NewsroomPage() {
   return (
     <Site>
       <PageHead
-        chip="Newsroom"
         title="Stories from the build."
         text="A closer look at the ideas, progress, and people shaping what's next for connected living."
       />
