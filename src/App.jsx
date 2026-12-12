@@ -2,26 +2,28 @@ import { LatestNews } from "./components/Newsroom.jsx";
 import Site from "./components/Site.jsx";
 import Day from "./home/Day.jsx";
 import EarlyAccess from "./home/EarlyAccess.jsx";
+import Features from "./home/Features.jsx";
 import Hero from "./home/Hero.jsx";
-import Garage from "./home/Garage.jsx";
 import Vision from "./home/Vision.jsx";
 import "./home/home.css";
 
 function News() {
   return (
-    <section id="updates" className="updates" data-tone="light">
-      <div className="updates-head">
-        <h2>Follow what comes next.</h2>
-        <div>
-          <p className="lead">
-            Progress, announcements, and a closer look at what we're building.
-          </p>
-          <a href="/news" className="text-link">
+    <section id="updates" className="section updates" data-tone="light">
+      <div className="section-inner">
+        <header className="section-head section-head-split">
+          <div>
+            <p className="chip">Newsroom</p>
+            <h2>Follow what comes next.</h2>
+          </div>
+          <a href="/news" className="btn btn-glass">
             Visit the newsroom
           </a>
+        </header>
+        <div className="stories">
+          <LatestNews />
         </div>
       </div>
-      <LatestNews />
     </section>
   );
 }
@@ -30,7 +32,7 @@ export default function App() {
   return (
     <Site>
       <Hero />
-      <Garage />
+      <Features />
       <Day />
       <Vision />
       <News />

@@ -80,8 +80,8 @@ function formatDate(date) {
   });
 }
 
-/* Stories without a cover show the mark on the house. */
-const coverOf = (article) => article.cover_image || "/media/mark.avif";
+/* Stories without a cover show the module. */
+const coverOf = (article) => article.cover_image || "/media/home/module-top.webp";
 
 function Meta({ article }) {
   return (
@@ -160,7 +160,8 @@ export function NewsroomPage() {
   return (
     <Site>
       <PageHead
-        title="The MyLynkr Newsroom."
+        chip="Newsroom"
+        title="Stories from the build."
         text="A closer look at the ideas, progress, and people shaping what's next for connected living."
       />
 
@@ -168,16 +169,18 @@ export function NewsroomPage() {
         <Stories {...news} />
       </section>
 
-      <section className="news-connect" data-tone="dark">
-        <h2>The story is just beginning.</h2>
-        <p className="lead">
-          Follow MyLynkr's development, announcements, and future early-access
-          opportunities.
-        </p>
-        <a className="at-button at-button-light" href="/#early-access">
-          Follow the journey
-        </a>
-      </section>
+      <div className="news-connect-wrap">
+        <section className="news-connect" data-tone="light">
+          <h2>The story is just beginning.</h2>
+          <p className="lead">
+            Follow MyLynkr's development, announcements, and future early-access
+            opportunities.
+          </p>
+          <a className="btn btn-light" href="/#early-access">
+            Follow the journey
+          </a>
+        </section>
+      </div>
     </Site>
   );
 }
@@ -225,7 +228,7 @@ export function NewsArticlePage({ slug }) {
         <PageHead
           title={article.title}
           text={article.excerpt}
-          image={article.cover_image || "/media/day-dusk.avif"}
+          image={article.cover_image}
         >
           <Meta article={article} />
         </PageHead>

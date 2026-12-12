@@ -65,9 +65,7 @@ export default function Hero() {
       </div>
 
       <header className="hero-head">
-        <p className="hero-eyebrow">
-          <span /> In development
-        </p>
+        <p className="chip">In development</p>
         <h1 className="hero-title">
           <span>{hero.title[0]}</span>
           <em>{hero.title[1]}</em>

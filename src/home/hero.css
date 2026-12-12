@@ -3,16 +3,14 @@
 ========================================================= */
 
 .hero {
-  --paper-cool: #eef1f7;
-  --ink-soft: #4a5670;
-  --clay: #f7f8fc;
-  --radius: 32px;
+  --paper-cool: var(--bg);
+  --ink-soft: var(--ink-2);
 
   position: relative;
   isolation: isolate;
   overflow: clip;
   padding: clamp(112px, 12vw, 176px) var(--gutter) clamp(64px, 7vw, 112px);
-  background: linear-gradient(180deg, #f6f7fb, var(--paper-cool) 60%, #f3f1ee);
+  background: linear-gradient(180deg, #f6f7fb, var(--paper-cool) 60%);
   color: var(--ink);
 }
 
@@ -62,34 +60,11 @@
   margin: 0 auto clamp(36px, 5vw, 72px);
 }
 
-.hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 14px 8px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.7);
-  box-shadow:
-    inset 0 1px 0 #fff,
-    0 6px 18px rgba(30, 45, 80, 0.08);
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--ink-soft);
-}
-
-.hero-eyebrow span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #ff9a62, #8a7dff);
-}
-
 .hero-title {
   margin-top: clamp(18px, 2vw, 28px);
   font-size: clamp(64px, 11.4vw, 210px);
   font-weight: 700;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.048em;
   line-height: 0.86;
 }
 
@@ -155,33 +130,8 @@
   color: var(--ink-soft);
 }
 
-/* clay: puffy, lit from the top left */
-.clay {
-  background: var(--clay);
-  box-shadow:
-    inset 6px 6px 14px rgba(255, 255, 255, 0.95),
-    inset -8px -10px 22px rgba(40, 55, 100, 0.07),
-    18px 26px 52px rgba(40, 55, 100, 0.13);
-}
 
-/* liquid glass: blur, a light edge, depth */
-.glass {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.22));
-  -webkit-backdrop-filter: blur(26px) saturate(170%);
-  backdrop-filter: blur(26px) saturate(170%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
-    0 20px 48px rgba(40, 60, 110, 0.14);
-}
 
-/* neumorphism: pressed out of the page itself */
-.neo {
-  background: var(--paper-cool);
-  box-shadow:
-    12px 12px 28px rgba(165, 178, 205, 0.55),
-    -12px -12px 28px rgba(255, 255, 255, 0.95);
-}
 
 .tile-module {
   grid-column: 1 / 8;
@@ -255,7 +205,7 @@
 .tile-big {
   font-size: clamp(56px, 6vw, 104px);
   font-weight: 700;
-  letter-spacing: -0.07em;
+  letter-spacing: -0.05em;
   line-height: 0.8;
   background: linear-gradient(160deg, #1c2a4a, #7b8bb0);
   -webkit-background-clip: text;
@@ -476,7 +426,17 @@
 @media (max-width: 620px) {
   .bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-auto-rows: 172px;
+    grid-auto-rows: auto;
+  }
+
+  .tile {
+    min-height: 172px;
+  }
+
+  .tile-flow,
+  .tile-join {
+    min-height: 0;
+    gap: 22px;
   }
 
   .tile-module,
@@ -487,7 +447,8 @@
   }
 
   .tile-module {
-    grid-row: span 2;
+    grid-row: auto;
+    min-height: 356px;
   }
 
   .tile-top,
@@ -499,8 +460,8 @@
     order: 1; /* last, so the two small tiles share a row */
     grid-column: 1 / 3;
     grid-row: auto;
+    min-height: 0;
     height: 120px;
-    align-self: start;
   }
 
   .tile-mark .mark {
