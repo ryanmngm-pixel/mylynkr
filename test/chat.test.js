@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import process from "node:process";
 import test from "node:test";
 import { POST } from "../api/chat.js";
+import { garage, hero } from "../src/content.js";
 
 process.env.AI_GATEWAY_API_KEY = "test";
 process.env.VITE_SUPABASE_URL = "https://db.test";
@@ -44,7 +45,8 @@ test("streams text grounded in site content and news", async () => {
   const response = await post([user("Hi")]);
   assert.equal(await response.text(), "Héllo there");
   assert.equal(sent.messages[0].role, "system");
-  assert.match(sent.messages[0].content, /It starts at home/);
+  assert.ok(sent.messages[0].content.includes(hero.text));
+  assert.ok(sent.messages[0].content.includes(garage.text[0]));
   assert.match(sent.messages[0].content, /Launch note/);
 });
 

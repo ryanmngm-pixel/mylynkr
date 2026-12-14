@@ -1,50 +1,52 @@
-import { Camera, Fingerprint, Lock } from "lucide-react";
 import { vision } from "../content.js";
 
-const NEXT = [
-  { icon: Lock, name: "Locks" },
-  { icon: Fingerprint, name: "Access" },
-  { icon: Camera, name: "Cameras" },
-];
+const AFTER = "What comes after the garage?";
+const NEXT = ["Door locks", "Household access", "Cameras"];
 
-/* What we believe, and where it goes after the garage. */
 export default function Vision() {
+  const after = vision.principles.find(({ title }) => title === AFTER);
+  const questions = vision.principles.filter((item) => item !== after);
+
   return (
-    <section className="section vision" id="vision" data-tone="light">
-      <div className="section-inner">
-        <header className="section-head section-head-split">
-          <h2>
-            {vision.title[0]}
-            <br />
-            {vision.title[1]}
-          </h2>
-          <p className="lead">{vision.text}</p>
-        </header>
+    <>
+      <section className="vision band" id="vision" aria-labelledby="vision-title">
+        <div className="vision-grid wrap">
+          <div className="vision-head">
+            <h2 id="vision-title" className="display">{vision.title[0]}<br />{vision.title[1]}</h2>
+            <p className="lead">{vision.text}</p>
+          </div>
+          <div className="faq">
+            {questions.map(({ title, text }) => (
+              <details key={title} className="faq-item frost">
+                <summary>
+                  {title}
+                  <span className="faq-icon" aria-hidden="true" />
+                </summary>
+                <p>{text}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
 
-        <div className="vision-grid">
-          {vision.principles.map(({ title, text }) => (
-            <article key={title} className="principle clay">
-              <h3>{title}</h3>
-              <p>{text}</p>
-            </article>
-          ))}
-
-          <article className="beyond night">
-            <div className="beyond-copy">
-              <h3>The garage is only the beginning.</h3>
-              <p>Ideas for later, not products yet.</p>
+      {after && (
+        <section className="beyond band" aria-labelledby="beyond-title">
+          <div className="wrap">
+            <div className="beyond-head">
+              <h2 id="beyond-title" className="display">{after.title}</h2>
+              <p className="lead">{after.text}</p>
             </div>
-            <ul>
-              {NEXT.map(({ icon: Icon, name }) => (
-                <li key={name}>
-                  <Icon size={24} strokeWidth={1.5} aria-hidden="true" />
-                  {name}
+            <ul className="shelf">
+              {NEXT.map((name) => (
+                <li key={name} className="frost">
+                  <strong>{name}</strong>
+                  <span>Exploring</span>
                 </li>
               ))}
             </ul>
-          </article>
-        </div>
-      </div>
-    </section>
+          </div>
+        </section>
+      )}
+    </>
   );
 }

@@ -1,87 +1,53 @@
-import { Car, DoorOpen, Route, ShieldCheck } from "lucide-react";
-import Mark from "../components/Mark.jsx";
-import { garage } from "../content.js";
+import { drive, garage } from "../content.js";
 
-const GOALS = [
-  { icon: Car, title: "Ready as you arrive", text: "The door should already be opening as you pull in." },
-  { icon: DoorOpen, title: "Closed behind you", text: "Leave without wondering whether you closed it." },
-  { icon: Route, title: "Fits your routine", text: "Built around the way you already come and go." },
-  { icon: ShieldCheck, title: "Private by design", text: "We're designing it so your comings and goings stay yours." },
+// Where the product stands. Only what has been said publicly; nothing invented.
+const STATUS = [
+  ["Hardware", "In development", true],
+  ["Which openers", "Not confirmed yet"],
+  ["Price", "Not announced"],
+  ["Release date", "Not announced"],
+  ["Can I buy one?", "Not yet"],
 ];
 
-const LOG = [
-  ["Closed", "7:42 AM"],
-  ["Opened", "7:38 AM"],
-  ["Closed", "Yesterday, 6:21 PM"],
-];
-
-/* The first product, as a set of design goals around a glass app. */
 export default function Features() {
+  const [first, second] = drive.title.split(/(?<=\.)\s/);
+
   return (
-    <section className="section features" id="garage" data-tone="light">
-      <div className="section-inner">
-        <header className="section-head section-head-split">
-          <h2>
-            One module.
-            <br />
-            The whole garage.
-          </h2>
-          <p className="lead">{garage.text[0]}</p>
-        </header>
-
-        <div className="features-grid">
-          <div className="feature-app" aria-label="An illustration of the MyLynkr app">
-            <div className="app-screen glass">
-              <div className="app-top">
-                <span className="app-icon">
-                  <Mark />
-                </span>
-                <div>
-                  <strong>Garage</strong>
-                  <span>Home</span>
-                </div>
-                <span className="app-tag">Concept</span>
-              </div>
-
-              <div>
-                <p className="app-state">Closed</p>
-                <p className="app-sub">Closed behind you at 7:42 AM</p>
-              </div>
-
-              <div className="app-door" aria-hidden="true">
-                {[0, 1, 2, 3, 4, 5].map((i) => (
-                  <i key={i} />
-                ))}
-              </div>
-
-              <ol className="app-log">
-                {LOG.map(([what, when]) => (
-                  <li key={when}>
-                    <span>{what}</span>
-                    <time>{when}</time>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-
-          {GOALS.map(({ icon: Icon, title, text }) => (
-            <article key={title} className="feature clay">
-              <span className="feature-icon neo-in" aria-hidden="true">
-                <Icon size={22} strokeWidth={1.6} />
-              </span>
-              <div>
+    <>
+      <section id="day" className="how band" aria-labelledby="how-title">
+        <div className="wrap">
+          <h2 id="how-title" className="display">{first}<br />{second}</h2>
+          <ol className="steps">
+            {drive.steps.map(({ title, text }, i) => (
+              <li key={title} className="step">
+                <span className="step-num" aria-hidden="true">{i + 1}</span>
                 <h3>{title}</h3>
                 <p>{text}</p>
-              </div>
-            </article>
-          ))}
-
-          <p className="feature-note">
-            {garage.status}. These are the goals we're designing toward, not features of a finished product.
-          </p>
+              </li>
+            ))}
+          </ol>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section className="module band" aria-labelledby="module-title">
+        <div className="module-grid wrap">
+          <div className="module-copy">
+            <h2 id="module-title" className="display">{garage.title}</h2>
+            {garage.text.map((paragraph) => <p key={paragraph} className="lead">{paragraph}</p>)}
+          </div>
+          <div className="spec frost">
+            <h3>Where it stands</h3>
+            <dl>
+              {STATUS.map(([term, value, live]) => (
+                <div key={term} className="spec-row">
+                  <dt>{term}</dt>
+                  <dd>{live && <i className="live" aria-hidden="true" />}{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

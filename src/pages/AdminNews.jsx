@@ -86,9 +86,8 @@ function errorText(error) {
     : "Something went wrong.";
 }
 
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
+// Read the clock outside the component, so the React lint knows it isn't called while rendering.
+const now = () => Date.now();
 
 export default function AdminNews() {
   const [session, setSession] = useState(null);
@@ -125,7 +124,7 @@ export default function AdminNews() {
       throw new Error("Sign in again.");
     }
 
-    if (Date.now() < current.expiresAt - 60000) {
+    if (now() < current.expiresAt - 60000) {
       return current.access_token;
     }
 
@@ -142,7 +141,7 @@ export default function AdminNews() {
     const updated = {
       ...refreshed,
       expiresAt:
-        Date.now() + refreshed.expires_in * 1000,
+        now() + refreshed.expires_in * 1000,
     };
 
     storeSession(updated);
@@ -252,7 +251,7 @@ export default function AdminNews() {
       const current = {
         ...result,
         expiresAt:
-          Date.now() + result.expires_in * 1000,
+          now() + result.expires_in * 1000,
       };
 
       await loadArticles(current.access_token);

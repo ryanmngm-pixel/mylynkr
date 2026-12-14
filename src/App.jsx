@@ -1,6 +1,6 @@
+import { ArrowUpRight } from "lucide-react";
 import { LatestNews } from "./components/Newsroom.jsx";
 import Site from "./components/Site.jsx";
-import Day from "./home/Day.jsx";
 import EarlyAccess from "./home/EarlyAccess.jsx";
 import Features from "./home/Features.jsx";
 import Hero from "./home/Hero.jsx";
@@ -9,18 +9,14 @@ import "./home/home.css";
 
 function News() {
   return (
-    <section id="updates" className="section updates" data-tone="light">
-      <div className="section-inner">
-        <header className="section-head section-head-split">
-          <h2>Follow what comes next.</h2>
-          <a href="/news" className="btn btn-light">
-            Visit the newsroom
-          </a>
-        </header>
-        <div className="stories">
-          <LatestNews />
-        </div>
-      </div>
+    <section id="updates" className="updates band wrap" aria-labelledby="updates-title">
+      <header className="updates-head">
+        <h2 id="updates-title" className="display">Newsroom</h2>
+        <a href="/news" className="text-link">
+          All news <ArrowUpRight size={17} aria-hidden="true" />
+        </a>
+      </header>
+      <LatestNews />
     </section>
   );
 }
@@ -30,7 +26,6 @@ export default function App() {
     <Site>
       <Hero />
       <Features />
-      <Day />
       <Vision />
       <News />
       <EarlyAccess />
