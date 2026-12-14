@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { articleBlocks, inlineParts } from "../articleBlocks.js";
 import Site, { PageHead } from "./Site.jsx";
 import "./Newsroom.css";
@@ -6,14 +7,15 @@ import "./Newsroom.css";
 const URL = import.meta.env.VITE_SUPABASE_URL;
 const KEY = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
-async function fetchNews({ slug, limit } = {}) {
+async function fetchNews({ slug, limit, signal }) {
   if (!URL || !KEY) {
     throw new Error("Supabase is not configured.");
   }
 
   const params = new URLSearchParams({
-    select:
-      "id,slug,title,excerpt,content,cover_image,category,published_at",
+    select: slug
+      ? "id,slug,title,excerpt,content,category,published_at"
+      : "id,slug,title,excerpt,category,published_at",
     status: "eq.published",
     order: "published_at.desc",
   });
@@ -24,6 +26,7 @@ async function fetchNews({ slug, limit } = {}) {
   const response = await fetch(
     `${URL.replace(/\/$/, "")}/rest/v1/news_articles?${params}`,
     {
+      signal,
       headers: {
         apikey: KEY,
         Authorization: `Bearer ${KEY}`,
@@ -38,36 +41,36 @@ async function fetchNews({ slug, limit } = {}) {
   return response.json();
 }
 
-function useNews(options = {}) {
-  const [articles, setArticles] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  const { slug, limit } = options;
+function useNews({ slug, limit } = {}) {
+  const [result, setResult] = useState(null);
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
-    let active = true;
+    const controller = new AbortController();
+    const { signal } = controller;
 
-    setLoading(true);
-    setError("");
-
-    fetchNews({ slug, limit })
-      .then((data) => {
-        if (active) setArticles(data);
+    fetchNews({ slug, limit, signal })
+      .then((articles) => {
+        if (!signal.aborted) setResult({ articles });
       })
-      .catch((err) => {
-        if (active) setError(err.message);
-      })
-      .finally(() => {
-        if (active) setLoading(false);
+      .catch(() => {
+        if (!signal.aborted) setResult({ error: true });
       });
 
-    return () => {
-      active = false;
-    };
-  }, [slug, limit]);
+    return () => controller.abort();
+  }, [slug, limit, attempt]);
 
-  return { articles, loading, error };
+  function retry() {
+    setResult(null);
+    setAttempt((count) => count + 1);
+  }
+
+  return {
+    articles: result?.articles ?? [],
+    loading: !result,
+    error: result?.error,
+    retry,
+  };
 }
 
 function formatDate(date) {
@@ -80,117 +83,96 @@ function formatDate(date) {
   });
 }
 
-/* Stories without a cover show the mark on the house. */
-const coverOf = (article) => article.cover_image || "/media/mark.avif";
-
 function Meta({ article }) {
   return (
     <div className="story-meta">
-      <time dateTime={article.published_at}>
-        {formatDate(article.published_at)}
-      </time>
+      {article.published_at && (
+        <time dateTime={article.published_at}>
+          {formatDate(article.published_at)}
+        </time>
+      )}
       {article.category && <span>{article.category}</span>}
     </div>
   );
 }
 
-function LeadStory({ article }) {
-  return (
-    <a href={`/news/${article.slug}`} className="story-lead">
-      <span className="story-image">
-        <img src={coverOf(article)} alt="" loading="lazy" />
-      </span>
-      <div>
-        <Meta article={article} />
-        <h3>{article.title}</h3>
-        <p className="lead">{article.excerpt}</p>
-        <span className="text-link">Read the story</span>
-      </div>
-    </a>
-  );
-}
+function StoryRow({ article, compact }) {
+  const Heading = compact ? "h3" : "h2";
 
-function StoryRow({ article }) {
   return (
     <a href={`/news/${article.slug}`} className="story-row">
       <Meta article={article} />
-      <div>
-        <h3>{article.title}</h3>
-        <p>{article.excerpt}</p>
+      <div className="story-copy">
+        <Heading>{article.title}</Heading>
+        {!compact && article.excerpt && <p>{article.excerpt}</p>}
       </div>
+      <ArrowUpRight className="story-arrow" size={24} aria-hidden="true" />
     </a>
   );
 }
 
-function Stories({ articles, loading, error }) {
+function Stories({ articles, loading, error, retry, compact = false }) {
   if (!articles.length) {
     return (
-      <p className="lead" role={error ? "alert" : "status"}>
-        {loading
-          ? "Loading the latest stories."
-          : error
-            ? "The stories didn't load. Refresh the page to try again."
-            : "Our story is just beginning. The first official update is on the way."}
+      <p className="news-status" role={error ? "alert" : "status"}>
+        {loading ? (
+          "Loading news…"
+        ) : error ? (
+          <>
+            We couldn’t load the latest news.{" "}
+            <button type="button" className="text-link" onClick={retry}>
+              Try again
+            </button>
+          </>
+        ) : (
+          "Our first product update will appear here."
+        )}
       </p>
     );
   }
 
-  const [lead, ...rest] = articles;
   return (
-    <>
-      <LeadStory article={lead} />
-      {rest.map((article) => (
-        <StoryRow key={article.id} article={article} />
+    <ol className={compact ? "story-list story-list-compact" : "story-list"} role="list">
+      {articles.map((article) => (
+        <li key={article.id}>
+          <StoryRow article={article} compact={compact} />
+        </li>
       ))}
-    </>
+    </ol>
   );
 }
 
 export function LatestNews() {
-  return <Stories {...useNews({ limit: 3 })} />;
+  const news = useNews({ limit: 3 });
+  return <Stories {...news} compact />;
 }
 
 export function NewsroomPage() {
   const news = useNews();
 
-  useEffect(() => {
-    document.title = "Newsroom | MyLynkr";
-  }, []);
-
   return (
     <Site>
       <PageHead
-        title="The MyLynkr Newsroom."
-        text="A closer look at the ideas, progress, and people shaping what's next for connected living."
+        title="Newsroom"
+        text="Product announcements and notes from the team building the MyLynkr garage module."
       />
 
-      <section className="news-paper" data-tone="light">
+      <div className="wrap" data-tone="light">
         <Stories {...news} />
-      </section>
-
-      <section className="news-connect" data-tone="dark">
-        <h2>The story is just beginning.</h2>
-        <p className="lead">
-          Follow MyLynkr's development, announcements, and future early-access
-          opportunities.
-        </p>
-        <a className="at-button at-button-light" href="/#early-access">
-          Follow the journey
-        </a>
-      </section>
+        <section className="news-connect">
+          <h2>Get updates by email</h2>
+          <a className="btn btn-ink" href="/#early-access">
+            Join waitlist <ArrowRight size={18} aria-hidden="true" />
+          </a>
+        </section>
+      </div>
     </Site>
   );
 }
 
 export function NewsArticlePage({ slug }) {
-  const { articles, loading, error } = useNews({ slug, limit: 1 });
+  const { articles, loading, error, retry } = useNews({ slug, limit: 1 });
   const article = articles[0];
-
-  useEffect(() => {
-    document.title = article
-      ? `${article.title} | MyLynkr`
-      : "MyLynkr Newsroom";
-  }, [article]);
 
   if (!article) {
     return (
@@ -198,19 +180,18 @@ export function NewsArticlePage({ slug }) {
         <PageHead
           title={
             loading
-              ? "Loading the story."
+              ? "Loading story…"
               : error
-                ? "The story didn't load."
-                : "Story not found."
+                ? "We couldn’t load this story"
+                : "Story not found"
           }
-          text={
-            loading
-              ? ""
-              : error
-                ? "Refresh the page to try again."
-                : "It may have been moved or removed."
-          }
+          text={!loading && !error ? "It may have moved or been removed." : ""}
         >
+          {error && (
+            <button type="button" className="btn btn-ink" onClick={retry}>
+              Try again
+            </button>
+          )}
           <a className="text-link" href="/news">
             Back to the newsroom
           </a>
@@ -222,15 +203,14 @@ export function NewsArticlePage({ slug }) {
   return (
     <Site>
       <article>
-        <PageHead
-          title={article.title}
-          text={article.excerpt}
-          image={article.cover_image || "/media/day-dusk.avif"}
-        >
+        <PageHead title={article.title} text={article.excerpt}>
           <Meta article={article} />
         </PageHead>
 
-        <div className="news-paper" data-tone="light">
+        <div className="news-paper wrap" data-tone="light">
+          <a className="story-back" href="/news">
+            <ArrowLeft size={17} aria-hidden="true" /> Newsroom
+          </a>
           <div className="story-text">
             {articleBlocks(article.content, article.title).map((block, i) => {
               const Block = block.heading ? "h2" : "p";

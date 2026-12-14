@@ -1,5 +1,5 @@
-
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { CircleCheck, Mail, MailOpen, SlidersHorizontal } from "lucide-react";
 import Site, { PageHead } from "../components/Site.jsx";
 import "./LegalPages.css";
 
@@ -12,6 +12,13 @@ export default function EmailPreferences() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+
+  const nextStep = useRef(null);
+  const StepIcon = step === "email" ? Mail : step === "verify" ? MailOpen : CircleCheck;
+
+  useEffect(() => {
+    if (step !== "email") nextStep.current?.focus();
+  }, [step]);
 
   async function callFunction(payload) {
     if (!SUPABASE_URL) {
@@ -29,7 +36,7 @@ export default function EmailPreferences() {
       }
     );
 
-    const data = await response.json();
+    const data = await response.json().catch(() => ({})); // a crashed function may not answer in JSON
 
     if (!response.ok) {
       throw new Error(data.error || "Request failed.");
@@ -88,29 +95,29 @@ export default function EmailPreferences() {
   return (
     <Site>
       <PageHead
-        title="Your inbox. Your choice."
-        text="Manage the updates you receive from MyLynkr. You're always in control."
-        image="/media/inside.avif"
+        title="Email preferences"
+        text="Choose whether to receive product updates and announcements from MyLynkr."
       />
 
-      <div className="legal-paper legal-single" data-tone="light">
+      <div className="preferences wrap" data-tone="light">
         <div className="legal-panel">
+          <StepIcon className="preference-icon" aria-hidden="true" strokeWidth={1.75} />
           {step === "email" && (
             <>
-              <h2>Let's find your subscription.</h2>
+              <h2>Verify your email</h2>
               <p>
-                Enter the email address you used to join
-                the MyLynkr waitlist.
+                We’ll send a six-digit code to the address you used to join
+                the waitlist.
               </p>
 
-              <form
-                onSubmit={requestCode} className="legal-form">
+              <form onSubmit={requestCode} className="legal-form">
                 <label htmlFor="preferences-email">
                   Email address
                 </label>
 
                 <input
                   id="preferences-email"
+                  readOnly={loading}
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -126,7 +133,7 @@ export default function EmailPreferences() {
                   disabled={loading}
                 >
                   {loading
-                    ? "Sending..."
+                    ? "Sending…"
                     : "Send verification code"}
                 </button>
               </form>
@@ -135,10 +142,10 @@ export default function EmailPreferences() {
 
           {step === "verify" && (
             <>
-              <h2>Check your inbox.</h2>
+              <h2>Check your inbox</h2>
               <p>
-                If your address is eligible, we've sent
-                a six-digit code to {email}.
+                If your address is eligible, we’ve sent a six-digit code to{" "}
+                <strong>{email}</strong>.
               </p>
 
               <div className="legal-form">
@@ -148,6 +155,8 @@ export default function EmailPreferences() {
 
                 <input
                   id="preferences-code"
+                  ref={nextStep}
+                  readOnly={loading}
                   type="text"
                   inputMode="numeric"
                   autoComplete="one-time-code"
@@ -164,6 +173,7 @@ export default function EmailPreferences() {
 
                 <button
                   type="button"
+                  className="btn btn-ink"
                   disabled={loading || code.length !== 6}
                   onClick={() => updatePreference(false)}
                 >
@@ -174,7 +184,7 @@ export default function EmailPreferences() {
                   type="button"
                   disabled={loading || code.length !== 6}
                   onClick={() => updatePreference(true)}
-                  className="legal-button-quiet"
+                  className="btn legal-button-quiet"
                 >
                   Subscribe to updates
                 </button>
@@ -188,7 +198,7 @@ export default function EmailPreferences() {
                     setMessage("");
                     setError("");
                   }}
-                  className="legal-button-text"
+                  className="text-link legal-button-text"
                 >
                   Use a different email
                 </button>
@@ -198,10 +208,10 @@ export default function EmailPreferences() {
 
           {step === "complete" && (
             <>
-              <h2>All set.</h2>
+              <h2 tabIndex={-1} ref={nextStep}>Preferences updated</h2>
               <p>{message}</p>
 
-              <a href="/" className="legal-return">
+              <a href="/" className="text-link legal-return">
                 Return to MyLynkr
               </a>
             </>
@@ -220,22 +230,21 @@ export default function EmailPreferences() {
           )}
         </div>
 
-        <article className="legal-content">
-          <section>
-            <h2>About your preferences</h2>
-            <p>
-              Unsubscribing stops future promotional
-              and product-update emails that honor your
-              subscription preferences.
-            </p>
-            <p>
-              Subscription preferences are separate
-              from requests to delete your personal data.
-              Essential administrative messages may
-              still be sent when legally permitted.
-            </p>
-          </section>
-        </article>
+        <aside className="preferences-note">
+          <SlidersHorizontal className="preference-icon" aria-hidden="true" strokeWidth={1.75} />
+          <h2>About your preferences</h2>
+          <p>
+            Unsubscribing stops future promotional
+            and product-update emails that honor your
+            subscription preferences.
+          </p>
+          <p>
+            Subscription preferences are separate
+            from requests to delete your personal data.
+            Essential administrative messages may
+            still be sent when legally permitted.
+          </p>
+        </aside>
       </div>
     </Site>
   );

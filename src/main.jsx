@@ -1,4 +1,3 @@
-
 import React from "react";
 import ReactDOM from "react-dom/client";
 
@@ -14,14 +13,12 @@ import {
   NewsArticlePage,
 } from "./components/Newsroom.jsx";
 
-import Chat from "./components/Chat.jsx";
-
 import "./index.css";
 
 const path =
   window.location.pathname.replace(/\/+$/, "") || "/";
 
-function Root() {
+export default function Root() {
   if (path === "/privacy") {
     return <PrivacyPolicy />;
   }
@@ -58,6 +55,5 @@ ReactDOM.createRoot(
 ).render(
   <React.StrictMode>
     <Root />
-    {!path.startsWith("/admin") && <Chat />}
   </React.StrictMode>
 );
